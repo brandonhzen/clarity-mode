@@ -1,6 +1,6 @@
 {
-  "name": "i-have-adhd",
-  "version": "0.4.1",
-  "description": "ADHD-friendly output shaping for Qwen Code: action first, numbered steps, no tangents, and visible progress.",
+  "name": "clarity-mode",
+  "version": "0.4.1-work.2",
+  "description": "Lead with the answer, show the evidence, and make the next step clear.",
   "skills": "skills"
 }

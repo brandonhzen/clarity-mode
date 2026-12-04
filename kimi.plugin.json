@@ -1,15 +1,15 @@
 {
-  "name": "i-have-adhd",
-  "version": "0.4.1",
-  "description": "Shape output for a reader with ADHD: lead with the next action, number multi-step work, restate state across turns, suppress tangents, give specific time estimates, make wins visible.",
+  "name": "clarity-mode",
+  "version": "0.4.1-work.2",
+  "description": "Lead with the answer, show the evidence, and make the next step clear.",
   "license": "MIT",
-  "homepage": "https://github.com/ayghri/i-have-adhd",
+  "homepage": "https://github.com/brandonhzen/clarity-mode",
   "skills": "./skills/",
   "sessionStart": {
-    "skill": "i-have-adhd"
+    "skill": "clarity-mode"
   },
   "interface": {
-    "displayName": "I Have ADHD",
-    "shortDescription": "ADHD-friendly output shaping for Kimi Code CLI"
+    "displayName": "Clarity Mode",
+    "shortDescription": "Answer-first responses for Kimi Code CLI"
   }
 }
