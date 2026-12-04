@@ -1,17 +1,17 @@
 {
-  "name": "i-have-adhd",
-  "version": "0.4.1",
-  "description": "Shape output for a reader with ADHD: lead with the next action, number multi-step work, restate state across turns, suppress tangents, give specific time estimates, make wins visible.",
+  "name": "clarity-mode",
+  "version": "0.4.1-work.2",
+  "description": "Lead with the answer, show the evidence, and make the next step clear.",
   "license": "MIT",
-  "homepage": "https://github.com/ayghri/i-have-adhd",
+  "homepage": "https://github.com/brandonhzen/clarity-mode",
   "private": true,
-  "main": "./.opencode/plugins/i-have-adhd.mjs",
+  "main": "./.opencode/plugins/clarity-mode.mjs",
   "keywords": ["pi-package"],
   "omp": {
-    "extensions": ["./extensions/i-have-adhd.ts"]
+    "extensions": ["./extensions/clarity-mode.ts"]
   },
   "pi": {
-    "extensions": ["./extensions/i-have-adhd.ts"],
+    "extensions": ["./extensions/clarity-mode.ts"],
     "skills": ["./skills"]
   }
 }

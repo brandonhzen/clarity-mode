@@ -8,14 +8,12 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const skillsDir = path.resolve(__dirname, '../../skills');
-const skillPath = path.join(skillsDir, 'i-have-adhd', 'SKILL.md');
-const commandPath = path.join(__dirname, '..', 'command', 'i-have-adhd.md');
+const skillPath = path.join(skillsDir, 'clarity-mode', 'SKILL.md');
+const commandPath = path.join(__dirname, '..', 'command', 'clarity-mode.md');
 
-const SKILL_ID = 'i-have-adhd';
+const SKILL_ID = 'clarity-mode';
 const FALLBACK_DESCRIPTION =
-  'Shape output for a reader with ADHD: lead with the next action, number ' +
-  'multi-step work, restate state across turns, suppress tangents, give ' +
-  'specific time estimates, make wins visible.';
+  'Clarity Mode leads with the answer, explains the evidence, and identifies the next step.';
 
 // Command frontmatter is JSON so both loaders can share metadata without a YAML parser.
 async function commandDefinition() {
@@ -28,7 +26,7 @@ async function commandDefinition() {
 const flagPath = path.join(
   process.env.XDG_CONFIG_HOME || path.join(os.homedir(), '.config'),
   'opencode',
-  '.i-have-adhd-always',
+  '.clarity-mode-always',
 );
 
 // Match the shared hooks' frontmatter stripping and newline handling.
@@ -43,7 +41,7 @@ function alwaysOnInjection() {
   try {
     if (!fs.existsSync(flagPath)) return null;
     const header =
-      'ADHD MODE ACTIVE (always-on). The ruleset below applies to every ' +
+      'CLARITY MODE ACTIVE (always-on). The ruleset below applies to every ' +
       'response by default. Honor a user request for normal style in this ' +
       'session. To stop automatic injection, remove ' + flagPath + '.';
     return header + '\n\n' + rulesetBody();

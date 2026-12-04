@@ -1,15 +1,14 @@
 {
-  "name": "i-have-adhd-work",
+  "name": "clarity-mode",
   "interface": {
-    "displayName": "I Have ADHD \u00b7 Work Edition"
+    "displayName": "Clarity Mode"
   },
   "plugins": [
     {
-      "name": "i-have-adhd",
+      "name": "clarity-mode",
       "source": {
-        "source": "url",
-        "url": "https://github.com/brandonhzen/i-have-adhd.git",
-        "ref": "main"
+        "source": "local",
+        "path": "./"
       },
       "policy": {
         "installation": "AVAILABLE",

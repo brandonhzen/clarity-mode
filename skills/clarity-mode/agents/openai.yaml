@@ -1,0 +1,7 @@
+interface:
+  display_name: "Clarity Mode"
+  short_description: "Answer-first decisions, audits, and handoffs"
+  default_prompt: "Use $clarity-mode to make this response action-first and easy to execute."
+
+policy:
+  allow_implicit_invocation: false

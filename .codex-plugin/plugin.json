@@ -1,16 +1,16 @@
 {
-  "name": "i-have-adhd",
-  "version": "0.4.1-work.1",
-  "description": "ADHD-friendly output shaping for Codex: action first, numbered steps, no tangents, and visible progress.",
+  "name": "clarity-mode",
+  "version": "0.4.1-work.2",
+  "description": "Lead with the answer, show the evidence, and make the next step clear.",
   "author": {
     "name": "Ayoub G.",
     "url": "https://github.com/ayghri"
   },
-  "homepage": "https://github.com/brandonhzen/i-have-adhd",
-  "repository": "https://github.com/brandonhzen/i-have-adhd",
+  "homepage": "https://github.com/brandonhzen/clarity-mode",
+  "repository": "https://github.com/brandonhzen/clarity-mode",
   "license": "MIT",
   "keywords": [
-    "adhd",
+    "clarity",
     "output-style",
     "productivity",
     "skills",
@@ -18,22 +18,20 @@
   ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "I Have ADHD · Work Edition",
+    "displayName": "Clarity Mode",
     "shortDescription": "Decisions, debugging, audits, and handoffs",
-    "longDescription": "Shape Codex responses for an ADHD reader by leading with the next action, numbering multi-step work, suppressing tangents, restating state, and making progress visible.",
+    "longDescription": "Clarity Mode starts with the answer, keeps evidence and uncertainty visible, and identifies the next action when one is needed.",
     "developerName": "Ayoub G.",
     "category": "Productivity",
     "capabilities": [
       "Instructions"
     ],
-    "websiteURL": "https://github.com/brandonhzen/i-have-adhd",
+    "websiteURL": "https://github.com/brandonhzen/clarity-mode",
     "defaultPrompt": [
-      "Use i-have-adhd for this task.",
-      "Make this answer action-first and easy to execute.",
-      "Review this response for ADHD-friendly structure."
+      "Use $clarity-mode to recommend a decision and explain the evidence.",
+      "Use $clarity-mode to review every requested surface.",
+      "Use $clarity-mode to write a handoff."
     ],
-    "brandColor": "#2563EB",
-    "composerIcon": "./logo.png",
-    "logo": "./logo.png"
+    "brandColor": "#2563EB"
   }
 }

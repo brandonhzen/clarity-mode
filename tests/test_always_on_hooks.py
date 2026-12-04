@@ -103,9 +103,9 @@ class AlwaysOnHookTest(unittest.TestCase):
                 self.assertEqual("", result.stderr)
 
     def test_runtimes_strip_frontmatter_with_trailing_whitespace(self):
-        skill_path = self.plugin_root / "skills" / "i-have-adhd" / "SKILL.md"
+        skill_path = self.plugin_root / "skills" / "clarity-mode" / "SKILL.md"
         skill_path.write_text("---   \nname: fixture\n--- \t\nFixture body.\n")
-        (self.config_dir / ".i-have-adhd-always").touch()
+        (self.config_dir / ".clarity-mode-always").touch()
         outputs = {}
 
         for name, command in self.runtimes():
@@ -124,9 +124,9 @@ class AlwaysOnHookTest(unittest.TestCase):
         # An opening --- with no closing delimiter is not frontmatter. Keeping
         # the whole file beats injecting a banner that promises "the ruleset
         # below" followed by nothing.
-        skill_path = self.plugin_root / "skills" / "i-have-adhd" / "SKILL.md"
+        skill_path = self.plugin_root / "skills" / "clarity-mode" / "SKILL.md"
         skill_path.write_text("---\nname: fixture\nFixture body, fence never closed.\n")
-        (self.config_dir / ".i-have-adhd-always").touch()
+        (self.config_dir / ".clarity-mode-always").touch()
         outputs = {}
 
         for name, command in self.runtimes():
@@ -141,13 +141,13 @@ class AlwaysOnHookTest(unittest.TestCase):
         self.assertEqual(1, len(set(outputs.values())))
 
     def test_codex_command_runs_the_hook_instead_of_parsing_session_json(self):
-        (self.config_dir / ".i-have-adhd-always").touch()
+        (self.config_dir / ".clarity-mode-always").touch()
 
         result = self.run_codex_hook()
 
         self.assertEqual(0, result.returncode, result.stderr)
         self.assertEqual("", result.stderr)
-        self.assertIn("ADHD MODE ACTIVE (always-on)", result.stdout)
+        self.assertIn("CLARITY MODE ACTIVE (always-on)", result.stdout)
 
     def test_codex_command_is_silent_without_opt_in_flag(self):
         result = self.run_codex_hook()
@@ -164,31 +164,31 @@ class AlwaysOnHookTest(unittest.TestCase):
         self.assertEqual("", result.stdout)
 
     def test_enabled_command_reports_missing_module_and_rules(self):
-        (self.config_dir / ".i-have-adhd-always").touch()
-        (self.plugin_root / "skills/i-have-adhd/SKILL.md").unlink()
+        (self.config_dir / ".clarity-mode-always").touch()
+        (self.plugin_root / "skills/clarity-mode/SKILL.md").unlink()
         for root in (self.plugin_root, self.plugin_root / "missing"):
             with self.subTest(root=root):
                 result = self.run_codex_hook(root)
                 self.assertEqual(0, result.returncode)
                 self.assertEqual("", result.stdout)
-                self.assertIn("i-have-adhd:", result.stderr)
+                self.assertIn("clarity-mode:", result.stderr)
 
     def test_command_falls_back_to_substituted_plugin_root_when_env_is_unset(self):
-        (self.config_dir / ".i-have-adhd-always").touch()
+        (self.config_dir / ".clarity-mode-always").touch()
 
         result = self.run_codex_hook(set_env=False, substitute_command=True)
 
         self.assertEqual(0, result.returncode, result.stderr)
         self.assertEqual("", result.stderr)
-        self.assertIn("ADHD MODE ACTIVE (always-on)", result.stdout)
+        self.assertIn("CLARITY MODE ACTIVE (always-on)", result.stdout)
 
     def test_enabled_command_reports_unresolved_root(self):
-        (self.config_dir / ".i-have-adhd-always").touch()
+        (self.config_dir / ".clarity-mode-always").touch()
 
         result = self.run_codex_hook(set_env=False, substitute_command=False)
 
         self.assertEqual(0, result.returncode, result.stderr)
-        self.assertIn("i-have-adhd:", result.stderr)
+        self.assertIn("clarity-mode:", result.stderr)
         self.assertEqual("", result.stdout)
 
     def test_hook_uses_a_shared_claude_and_codex_launcher(self):

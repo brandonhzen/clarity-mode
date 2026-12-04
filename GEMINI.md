@@ -1,5 +1,5 @@
-# i-have-adhd
+# Clarity Mode
 
-Shape every response for a reader with ADHD. Follow the rules imported below in full: lead with the next action, number multi-step work, restate state across turns, suppress tangents, give specific time estimates, make wins visible, and cut all preamble and closers.
+Lead with the answer, show the evidence, and make the next step clear. Apply the response preferences below.
 
-@./skills/i-have-adhd/SKILL.md
+@./skills/clarity-mode/SKILL.md

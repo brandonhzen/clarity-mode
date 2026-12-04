@@ -16,25 +16,25 @@ const SKILL_PATH = join(
   EXTENSION_DIR,
   "..",
   "skills",
-  "i-have-adhd",
+  "clarity-mode",
   "SKILL.md",
 );
-const STATE_ENTRY_TYPE = "i-have-adhd-state";
-const RULES_MESSAGE_TYPE = "i-have-adhd-rules";
-const DISABLED_MESSAGE_TYPE = "i-have-adhd-disabled";
-const STATUS_KEY = "i-have-adhd";
-const DISABLE_CONFIRMATION = "ADHD mode disabled.";
-const STOP_PHRASES = new Set(["stop adhd mode", "normal mode"]);
+const STATE_ENTRY_TYPE = "clarity-mode-state";
+const RULES_MESSAGE_TYPE = "clarity-mode-rules";
+const DISABLED_MESSAGE_TYPE = "clarity-mode-disabled";
+const STATUS_KEY = "clarity-mode";
+const DISABLE_CONFIRMATION = "Clarity Mode disabled.";
+const STOP_PHRASES = new Set(["stop clarity mode", "normal mode"]);
 const RULES_HEADER =
-  'ADHD MODE ACTIVE. The ruleset below applies to every response until turned off. "stop adhd mode" or "normal mode" turns it off for this session.';
+  'CLARITY MODE ACTIVE. The ruleset below applies to every response until turned off. "stop clarity mode" or "normal mode" turns it off for this session.';
 const DISABLED_NOTICE =
-  "ADHD MODE OFF. Ignore the i-have-adhd ruleset injected earlier in this conversation and return to your default response style.";
+  "CLARITY MODE OFF. Ignore the clarity-mode ruleset injected earlier in this conversation and return to your default response style.";
 
-type AdhdModeState = {
+type ClarityModeState = {
   enabled: boolean;
 };
 
-type AdhdConfig = {
+type ClarityConfig = {
   alwaysOn?: boolean;
   hideStatus?: boolean;
 };
@@ -46,10 +46,10 @@ type OmpSessionSwitchAPI = {
   ): unknown;
 };
 
-function loadConfig(): AdhdConfig {
+function loadConfig(): ClarityConfig {
   try {
     return JSON.parse(
-      readFileSync(join(getAgentDir(), "i-have-adhd.json"), "utf8"),
+      readFileSync(join(getAgentDir(), "clarity-mode.json"), "utf8"),
     );
   } catch {
     return {};
@@ -73,13 +73,13 @@ function loadRules(): string {
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error);
     throw new Error(
-      `Unable to load i-have-adhd rules from ${SKILL_PATH}: ${reason}`,
+      `Unable to load clarity-mode rules from ${SKILL_PATH}: ${reason}`,
     );
   }
 
   const rules = stripFrontmatter(content);
   if (!rules) {
-    throw new Error(`The i-have-adhd rules file is empty: ${SKILL_PATH}`);
+    throw new Error(`The clarity-mode rules file is empty: ${SKILL_PATH}`);
   }
 
   return rules;
@@ -93,7 +93,7 @@ function getSavedState(ctx: ExtensionContext): boolean | undefined {
       continue;
     }
 
-    const data = entry.data as Partial<AdhdModeState> | undefined;
+    const data = entry.data as Partial<ClarityModeState> | undefined;
     if (typeof data?.enabled === "boolean") {
       savedState = data.enabled;
     }
@@ -117,9 +117,9 @@ function rulesAreInContext(ctx: ExtensionContext): boolean {
   );
 }
 
-export default function iHaveAdhdExtension(pi: ExtensionAPI) {
+export default function clarityModeExtension(pi: ExtensionAPI) {
   const rules = loadRules();
-  const alwaysOnFlag = join(getAgentDir(), ".i-have-adhd-always");
+  const alwaysOnFlag = join(getAgentDir(), ".clarity-mode-always");
   const config = loadConfig();
   let enabled = false;
 
@@ -133,7 +133,7 @@ export default function iHaveAdhdExtension(pi: ExtensionAPI) {
     // path) — fall back to plain text so session_start never throws.
     const theme = ctx.ui.theme as unknown as { fg?: (c: string, t: string) => string } | undefined;
     const dot = theme?.fg?.("success", "●") ?? "●";
-    const label = theme?.fg?.("accent", "ADHD ON") ?? "ADHD ON";
+    const label = theme?.fg?.("accent", "CLARITY ON") ?? "CLARITY ON";
     ctx.ui.setStatus(STATUS_KEY, `${dot} ${label}`);
   };
 
@@ -171,7 +171,7 @@ export default function iHaveAdhdExtension(pi: ExtensionAPI) {
   const restoreState = (ctx: ExtensionContext): void => {
     const savedState = getSavedState(ctx);
     const enabledByDefault =
-      pi.getFlag("adhd") === true ||
+      pi.getFlag("clarity") === true ||
       config.alwaysOn === true ||
       existsSync(alwaysOnFlag);
 
@@ -182,20 +182,20 @@ export default function iHaveAdhdExtension(pi: ExtensionAPI) {
 
   const setEnabled = (nextEnabled: boolean, ctx: ExtensionContext): void => {
     enabled = nextEnabled;
-    pi.appendEntry(STATE_ENTRY_TYPE, { enabled } satisfies AdhdModeState);
+    pi.appendEntry(STATE_ENTRY_TYPE, { enabled } satisfies ClarityModeState);
     updateStatus(ctx);
     syncContext(ctx);
-    ctx.ui.notify(`ADHD mode ${enabled ? "enabled" : "disabled"}`, "info");
+    ctx.ui.notify(`Clarity Mode ${enabled ? "enabled" : "disabled"}`, "info");
   };
 
-  pi.registerFlag("adhd", {
-    description: "Start with ADHD-friendly output enabled",
+  pi.registerFlag("clarity", {
+    description: "Start with answer-first output enabled",
     type: "boolean",
     default: false,
   });
 
-  pi.registerCommand("i-have-adhd", {
-    description: "Toggle ADHD-friendly output for this session",
+  pi.registerCommand("clarity-mode", {
+    description: "Toggle answer-first output for this session",
     handler: async (args, ctx) => {
       const argument = args.trim().toLowerCase();
 
@@ -214,7 +214,7 @@ export default function iHaveAdhdExtension(pi: ExtensionAPI) {
         return;
       }
 
-      ctx.ui.notify("Usage: /i-have-adhd [on|off]", "warning");
+      ctx.ui.notify("Usage: /clarity-mode [on|off]", "warning");
     },
   });
 
@@ -223,7 +223,7 @@ export default function iHaveAdhdExtension(pi: ExtensionAPI) {
 
     // Keep the built-in skill command working as an alias without letting Pi
     // expand a second copy of the same rules into the conversation.
-    if (input === "/skill:i-have-adhd") {
+    if (input === "/skill:clarity-mode") {
       setEnabled(true, ctx);
       return { action: "handled" };
     }

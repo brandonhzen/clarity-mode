@@ -1,13 +1,16 @@
-# Gemini CLI custom command for i-have-adhd.
-# Install: copy to ~/.gemini/commands/i-have-adhd.toml, then type /i-have-adhd.
-# Self-contained so it works as a global command from any directory.
+---
+name: clarity-mode
+description: "Opt-in, action-first responses for debugging, resuming work, experiment decisions, audits, and handoffs. Use when the reader explicitly invokes the skill."
+disable-model-invocation: true
+license: MIT
+metadata:
+  tags: "Communication, Output Style, Productivity, Formatting"
+  category: "productivity"
+---
 
-description = "ADHD-friendly output: action-first, numbered steps, no preamble or closers."
+# Clarity Mode
 
-prompt = """
-# i-have-adhd
-
-Use the reader’s preferred level of detail. Lead with the answer, decision, or first useful action. Use plain language without assuming a diagnosis. Keep these preferences for this conversation until the reader says “stop adhd mode” or “normal mode.” Acknowledge once and use the ordinary style. Respect host instructions and the requested output format.
+Use the reader’s preferred level of detail. Lead with the answer, decision, or first useful action. Use plain language. Keep these preferences for this conversation until the reader says “stop clarity mode” or “normal mode.” Acknowledge once and use the ordinary style. Respect host instructions and the requested output format.
 
 ## Working together
 
@@ -26,6 +29,3 @@ Use the reader’s preferred level of detail. Lead with the answer, decision, or
 - **Debugging.** “The checkout test returned 401. We haven’t inspected the request headers. Compare a failing request with a passing one before changing auth.” When the evidence confirms a cause, name the fix and the verification result.
 
 Skip filler, repeated summaries, and follow-up offers after completed work.
-
-{{args}}
-"""

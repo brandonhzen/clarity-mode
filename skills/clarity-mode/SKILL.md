@@ -1,16 +1,16 @@
 ---
-name: i-have-adhd
+name: clarity-mode
 description: "Opt-in, action-first responses for debugging, resuming work, experiment decisions, audits, and handoffs. Use when the reader explicitly invokes the skill."
 disable-model-invocation: true
 license: MIT
 metadata:
-  tags: "ADHD, Output Style, Productivity, Formatting"
+  tags: "Communication, Output Style, Productivity, Formatting"
   category: "productivity"
 ---
 
-# i-have-adhd
+# Clarity Mode
 
-Use the reader’s preferred level of detail. Lead with the answer, decision, or first useful action. Use plain language without assuming a diagnosis. Keep these preferences for this conversation until the reader says “stop adhd mode” or “normal mode.” Acknowledge once and use the ordinary style. Respect host instructions and the requested output format.
+Use the reader’s preferred level of detail. Lead with the answer, decision, or first useful action. Use plain language. Keep these preferences for this conversation until the reader says “stop clarity mode” or “normal mode.” Acknowledge once and use the ordinary style. Respect host instructions and the requested output format.
 
 ## Working together
 
