@@ -28,9 +28,9 @@
     ],
     "websiteURL": "https://github.com/brandonhzen/clarity-mode",
     "defaultPrompt": [
-      "Use $clarity-mode to recommend a decision and explain the evidence.",
-      "Use $clarity-mode to review every requested surface.",
-      "Use $clarity-mode to write a handoff."
+      "Use $clarity-mode:clarity-mode to recommend a decision and explain the evidence.",
+      "Use $clarity-mode:clarity-mode to review every requested surface.",
+      "Use $clarity-mode:clarity-mode to write a handoff."
     ],
     "brandColor": "#2563EB"
   }
