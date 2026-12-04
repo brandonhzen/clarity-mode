@@ -2,7 +2,7 @@
 
 ## Migrating from the earlier work edition
 
-Install `clarity-mode@clarity-mode` using the Codex instructions below and invoke `$clarity-mode` in a new conversation. If you installed the previous fork as `i-have-adhd@i-have-adhd-work`, you can remove that plugin and marketplace after switching. Update saved prompts to use the new name.
+Install `clarity-mode@clarity-mode` using the Codex instructions below and choose **Clarity Mode** from the `$` picker in a new conversation. If you installed the previous fork as `i-have-adhd@i-have-adhd-work`, you can remove that plugin and marketplace after switching. Update saved prompts to use the new name.
 
 For other integrations, use the new package and command listed for your host. If you opted into always-on behavior, rename the marker `.i-have-adhd-always` to `.clarity-mode-always` in the same host configuration directory. Pi and OMP also use `clarity-mode.json` for preferences and `--clarity` at startup. In a resumed Pi or OMP conversation, use `/clarity-mode on` to enable the renamed extension. The original project keeps its own settings.
 
@@ -180,8 +180,16 @@ codex plugin marketplace add brandonhzen/clarity-mode --ref main
 codex plugin add clarity-mode@clarity-mode
 ```
 
-Invoke the skill explicitly by typing `$clarity-mode`. Codex will not activate
-it automatically.
+In a new conversation, type `$` and choose **Clarity Mode**. The plugin registers the skill as `$clarity-mode:clarity-mode`.
+
+For the standalone invocation `$clarity-mode`, run the following from the project where you want to use the skill. Replace the checkout path with your local clone.
+
+```sh
+mkdir -p .agents/skills
+cp -R /path/to/clarity-mode/skills/clarity-mode .agents/skills/
+```
+
+Choose one installation method. Both require explicit invocation.
 
 ### Verify
 
@@ -208,7 +216,7 @@ codex plugin marketplace remove clarity-mode
 
 Add the following sentence to the project’s `AGENTS.md` if everyone using that project wants the same default. Use your personal `~/.codex/AGENTS.md` for a personal default.
 
-> At the start of a conversation, apply the installed $clarity-mode skill. Use its canonical rules, and honor a request to stop for the rest of the conversation.
+> At the start of a conversation, apply the installed Clarity Mode skill. Use its canonical rules, and honor a request to stop for the rest of the conversation.
 
 Explicit invocation works without editing any global instructions.
 
@@ -803,7 +811,7 @@ Lead with the answer, decision, or next useful action. Include the evidence, rel
 ## How activation works
 
 1. **Installed, not invoked.** In Claude Code, Qwen Code, Codex, and Grok, nothing happens until you invoke the skill explicitly. Claude Code, Qwen Code, and Grok honor `disable-model-invocation: true` in `SKILL.md`; Codex honors `policy.allow_implicit_invocation: false` in `agents/openai.yaml`. Other harnesses may load every skill's description at startup and activate the skill themselves.
-2. **You invoke it explicitly.** Type `/clarity-mode` in Claude Code, Qwen Code, or Grok, or `$clarity-mode` in Codex. Rules stay on for that session. "stop clarity mode" or "normal mode" turns them off.
+2. **You invoke it explicitly.** Type `/clarity-mode` in Claude Code, Qwen Code, or Grok, or select **Clarity Mode** from the `$` picker in Codex. Rules stay on for that session. "stop clarity mode" or "normal mode" turns them off.
 3. **You touch `~/.claude/.clarity-mode-always`** (Claude Code). A `SessionStart` hook loads the full ruleset from message one, every session.
 4. **You add the always-on snippet above** (Grok, Codex, and other harnesses). Grok reads `~/.grok/AGENTS.md` and `~/.grok/rules/*.md`. Keeps the core rules in your agent's persistent context.
 

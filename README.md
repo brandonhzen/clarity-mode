@@ -6,12 +6,21 @@ Clarity Mode is an opt-in response style for decisions, debugging, QA, and hando
 
 ## Use in Codex
 
+For the short invocation `$clarity-mode`, copy the standalone skill from a checkout of this repo into your project. Run this from the project root, replacing the checkout path.
+
+```sh
+mkdir -p .agents/skills
+cp -R /path/to/clarity-mode/skills/clarity-mode .agents/skills/
+```
+
+To install through the Codex plugin marketplace instead, run:
+
 ```sh
 codex plugin marketplace add brandonhzen/clarity-mode --ref main
 codex plugin add clarity-mode@clarity-mode
 ```
 
-Start a new conversation and type `$clarity-mode` with your request. For example, “$clarity-mode Should we ship this experiment? What evidence would change your recommendation?” Say “normal mode” or “stop clarity mode” to switch back.
+Start a new conversation in the project. Type `$` and select **Clarity Mode**, or invoke it directly with `$clarity-mode` (standalone) or `$clarity-mode:clarity-mode` (plugin). Try “Should we ship this experiment? What evidence would change your recommendation?” Say “normal mode” or “stop clarity mode” to switch back.
 
 | Request | What the response should give you |
 |---|---|
