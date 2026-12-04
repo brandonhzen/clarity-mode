@@ -2,6 +2,12 @@
 
 The harness compares response quality, not just length. Cases live in `cases.jsonl`; the scoring contract lives in `rubric.md`.
 
+## Work edition
+
+The catalog adds a checkout decision and a six-surface audit. The repository-edit case now runs in a fresh temporary directory with a disposable README. Only that case uses the runner's separate `fixture_command`; ordinary prompts and the judge keep their original permissions. The harness compares the resulting file to the expected bytes before cleanup, shares the result with the blind judge, and records a blocker for an unsuccessful edit. A custom runner that lacks a writable command is rejected before generation.
+
+Use a fresh responses file and a fresh scores file for this catalog. Earlier scores use a different edit case. The results in `RESULTS.md` belong to upstream.
+
 ## Validate and plan
 
 ```bash
