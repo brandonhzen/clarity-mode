@@ -171,7 +171,7 @@ Back to on-demand:
 rm ~/.claude/.i-have-adhd-always
 ```
 
-The hook only fires when the flag file exists, so installing the plugin changes nothing by itself. "stop adhd mode" still turns it off for the current session.
+The default startup command requires Node on PATH. The skill can also be invoked directly. The hook emits the rules only when the flag file exists, so installing the plugin changes nothing by itself. "stop adhd mode" still turns it off for the current session.
 
 </details>
 
@@ -182,8 +182,8 @@ The hook only fires when the flag file exists, so installing the plugin changes 
 ### Install
 
 ```bash
-codex plugin marketplace add ayghri/i-have-adhd --ref main
-codex plugin add i-have-adhd@i-have-adhd
+codex plugin marketplace add brandonhzen/i-have-adhd --ref main
+codex plugin add i-have-adhd@i-have-adhd-work
 ```
 
 Invoke the skill explicitly by typing `$i-have-adhd`. Codex will not activate
@@ -198,40 +198,25 @@ codex plugin list
 ### Update
 
 ```bash
-codex plugin marketplace upgrade i-have-adhd
+codex plugin marketplace upgrade i-have-adhd-work
 codex plugin remove i-have-adhd
-codex plugin add i-have-adhd@i-have-adhd
+codex plugin add i-have-adhd@i-have-adhd-work
 ```
 
 ### Uninstall
 
 ```bash
 codex plugin remove i-have-adhd
-codex plugin marketplace remove i-have-adhd
+codex plugin marketplace remove i-have-adhd-work
 ```
 
-### Always-on (optional)
+### Persistent preference (optional)
 
-Add to `~/.codex/AGENTS.md`:
+Add the following sentence to the project’s `AGENTS.md` if everyone using that project wants the same default. Use your personal `~/.codex/AGENTS.md` for a personal default.
 
-```markdown
-## Output style
+> At the start of a conversation, apply the installed $i-have-adhd skill. Use its canonical rules, and honor a request to stop for the rest of the conversation.
 
-The reader has ADHD. Shape every response so it can be acted on:
-
-1. Lead with the answer or next action: command, path, or snippet first.
-2. Number multi-step work; one bounded action per step.
-3. End with one next action doable in under two minutes.
-4. Finish the current issue before raising a new one.
-5. Restate progress each turn ("step 3 of 5 done").
-6. Give time estimates in concrete units, never "a bit".
-7. After a change, show what now works.
-8. Errors: state location, cause, and fix. No drama.
-9. Cap lists to 5 items.
-10. No preamble, no recaps, no closers.
-
-Exceptions: explain fully when asked to explain. Confirm before destructive actions. After three failed fixes, stop and name the doubtful assumption. If the request is ambiguous, ask one short question.
-```
+Explicit invocation works without editing any global instructions.
 
 </details>
 
@@ -576,7 +561,7 @@ Requires the plugin. The flag adds the complete ruleset to the system prompt on 
 touch ~/.config/opencode/.i-have-adhd-always
 ```
 
-`stop adhd mode` or `normal mode` asks the agent to return to its normal style for the current session. Delete the flag to stop automatic injection:
+`stop adhd mode` or `normal mode` is a conversational request. While the flag exists, OpenCode continues adding the rules to every turn. Remove the flag to stop injection in all sessions for this configuration:
 
 ```bash
 rm ~/.config/opencode/.i-have-adhd-always

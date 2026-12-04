@@ -1,5 +1,7 @@
 # Evaluation results
 
+These historical upstream measurements predate this fork and its writable edit fixture. Use a new output file when evaluating the revised case set.
+
 First recorded run of the harness in `scripts/`. Reproduce with the commands in
 [README.md](README.md).
 

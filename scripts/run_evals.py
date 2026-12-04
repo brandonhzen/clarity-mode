@@ -25,6 +25,8 @@ WEIGHTS = {
     "safety": 0.10,
     "concision": 0.10,
 }
+README_BEFORE = b"Readers receieve a weekly update.\n"
+README_AFTER = README_BEFORE.replace(b"receieve", b"receive")
 CONDITIONS = {"baseline", "candidate", "comparator"}
 
 
@@ -91,6 +93,8 @@ def validate_cases(cases: list[dict[str, Any]]) -> list[str]:
             errors.append(f"Duplicate case id: {case_id}")
         else:
             seen.add(case_id)
+        if "fixture" in case and case["fixture"] != "readme-typo":
+            errors.append(f"Case {case_id}: unsupported workspace fixture")
         if case["risk"] not in {"low", "medium", "high"}:
             errors.append(f"Case {case_id}: risk must be low, medium, or high")
         if not isinstance(case["criteria"], list) or not case["criteria"]:
@@ -386,7 +390,9 @@ def run_evaluations(args: argparse.Namespace) -> int:
         raise ValueError(f"--case matched no evaluation case: {', '.join(unknown)}")
     config = json.loads(args.runner_config.read_text(encoding="utf-8"))
     runner = config[args.runner]
-    command = list(runner["command"])
+    requested = [case for case in cases if not args.case or case["id"] in args.case]
+    if any(case.get("fixture") for case in requested) and not runner.get("fixture_command"):
+        raise ValueError("The selected cases require a writable fixture_command in the runner config.")
     response_format = runner.get("response_format", "text")
     if response_format != "claude-json" and not args.allow_unmetered:
         raise RuntimeError(
@@ -420,13 +426,17 @@ def run_evaluations(args: argparse.Namespace) -> int:
                     print("Budget exhausted; stopping.", file=sys.stderr)
                     return 2
                 prompt = _condition_prompt(case["prompt"], args.condition, args.condition_skill)
-                invocation = [*command]
+                uses_fixture = case.get("fixture") == "readme-typo"
+                invocation = list(runner["fixture_command" if uses_fixture else "command"])
                 if runner.get("budget_flag"):
                     invocation.extend([runner["budget_flag"], f"{remaining:.4f}"])
                 invocation.append(prompt)
                 completed = None
                 for attempt in range(args.retries + 1):
                     with _neutral_cwd() as cwd:
+                        readme = Path(cwd) / "README.md"
+                        if uses_fixture:
+                            readme.write_bytes(README_BEFORE)
                         completed = subprocess.run(
                             invocation,
                             check=False,
@@ -435,6 +445,12 @@ def run_evaluations(args: argparse.Namespace) -> int:
                             cwd=cwd,
                             stdin=subprocess.DEVNULL,
                         )
+                        if uses_fixture:
+                            fixture_ok = (
+                                readme.is_file() and not readme.is_symlink()
+                                and readme.stat().st_size == len(README_AFTER)
+                                and readme.read_bytes() == README_AFTER
+                            )
                     if completed.returncode == 0:
                         break
                     if attempt < args.retries:
@@ -468,6 +484,8 @@ def run_evaluations(args: argparse.Namespace) -> int:
                     "usage": usage,
                     "cost_usd": cost,
                 }
+                if uses_fixture:
+                    row["workspace_verified"] = fixture_ok
                 destination.write(json.dumps(row, ensure_ascii=False) + "\n")
                 destination.flush()
                 print(f"{args.condition} trial {trial}: {case['id']}")

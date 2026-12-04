@@ -156,12 +156,22 @@ class AlwaysOnHookTest(unittest.TestCase):
         self.assertEqual("", result.stderr)
         self.assertEqual("", result.stdout)
 
-    def test_codex_command_swallows_missing_plugin_errors(self):
+    def test_disabled_command_is_quiet_even_with_a_missing_plugin(self):
         result = self.run_codex_hook(self.plugin_root / "missing plugin")
 
         self.assertEqual(0, result.returncode, result.stderr)
         self.assertEqual("", result.stderr)
         self.assertEqual("", result.stdout)
+
+    def test_enabled_command_reports_missing_module_and_rules(self):
+        (self.config_dir / ".i-have-adhd-always").touch()
+        (self.plugin_root / "skills/i-have-adhd/SKILL.md").unlink()
+        for root in (self.plugin_root, self.plugin_root / "missing"):
+            with self.subTest(root=root):
+                result = self.run_codex_hook(root)
+                self.assertEqual(0, result.returncode)
+                self.assertEqual("", result.stdout)
+                self.assertIn("i-have-adhd:", result.stderr)
 
     def test_command_falls_back_to_substituted_plugin_root_when_env_is_unset(self):
         (self.config_dir / ".i-have-adhd-always").touch()
@@ -172,13 +182,13 @@ class AlwaysOnHookTest(unittest.TestCase):
         self.assertEqual("", result.stderr)
         self.assertIn("ADHD MODE ACTIVE (always-on)", result.stdout)
 
-    def test_command_is_silent_when_plugin_root_is_unset_and_unsubstituted(self):
+    def test_enabled_command_reports_unresolved_root(self):
         (self.config_dir / ".i-have-adhd-always").touch()
 
         result = self.run_codex_hook(set_env=False, substitute_command=False)
 
         self.assertEqual(0, result.returncode, result.stderr)
-        self.assertEqual("", result.stderr)
+        self.assertIn("i-have-adhd:", result.stderr)
         self.assertEqual("", result.stdout)
 
     def test_hook_uses_a_shared_claude_and_codex_launcher(self):

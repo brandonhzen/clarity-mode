@@ -1,14 +1,14 @@
 {
-  "name": "i-have-adhd",
+  "name": "i-have-adhd-work",
   "interface": {
-    "displayName": "I Have ADHD"
+    "displayName": "I Have ADHD \u00b7 Work Edition"
   },
   "plugins": [
     {
       "name": "i-have-adhd",
       "source": {
         "source": "url",
-        "url": "https://github.com/ayghri/i-have-adhd.git",
+        "url": "https://github.com/brandonhzen/i-have-adhd.git",
         "ref": "main"
       },
       "policy": {

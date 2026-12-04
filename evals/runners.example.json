@@ -15,7 +15,25 @@
       ""
     ],
     "response_format": "claude-json",
-    "budget_flag": "--max-budget-usd"
+    "budget_flag": "--max-budget-usd",
+    "fixture_command": [
+      "claude",
+      "--disable-slash-commands",
+      "--print",
+      "--output-format",
+      "json",
+      "--no-session-persistence",
+      "--setting-sources",
+      "",
+      "--model",
+      "claude-opus-4-8",
+      "--tools",
+      "Read,Edit",
+      "--allowedTools",
+      "Read,Edit",
+      "--permission-mode",
+      "acceptEdits"
+    ]
   },
   "codex": {
     "command": [
@@ -28,6 +46,16 @@
       "--skip-git-repo-check",
       "--json"
     ],
-    "response_format": "codex-jsonl"
+    "response_format": "codex-jsonl",
+    "fixture_command": [
+      "codex",
+      "exec",
+      "--ephemeral",
+      "--ignore-user-config",
+      "--sandbox",
+      "workspace-write",
+      "--skip-git-repo-check",
+      "--json"
+    ]
   }
 }

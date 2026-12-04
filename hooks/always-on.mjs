@@ -22,7 +22,6 @@ try {
   // Resolve SKILL.md relative to this script's own location, not a trusted env var.
   const scriptDir = path.dirname(fileURLToPath(import.meta.url));
   const skillPath = path.join(scriptDir, "..", "skills", "i-have-adhd", "SKILL.md");
-  if (!fs.existsSync(skillPath)) process.exit(0);
 
   // Strip a leading YAML frontmatter block (--- ... --- at the very top of file).
   const body = fs
@@ -33,12 +32,13 @@ try {
     )
     .replace(/(?:\r?\n)+$/, "");
 
+  if (!body.trim()) throw new Error("The rules file is empty.");
+
   process.stdout.write(
     "ADHD MODE ACTIVE (always-on). The ruleset below applies to every response. " +
       '"stop adhd mode" turns it off for this session; ' +
       `delete ${flagPath} to turn always-on off for good.\n\n${body}\n`,
   );
 } catch {
-  // Never block session start.
-  process.exit(0);
+  console.error("i-have-adhd: cannot read the installed skill rules.");
 }

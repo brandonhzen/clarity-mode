@@ -24,11 +24,11 @@ class OpenCodePluginTest(unittest.TestCase):
     def setUp(self):
         self.temp_dir = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp_dir.cleanup)
-        self.plugin_root = Path(self.temp_dir.name).resolve() / "plugin"
+        self.plugin_root = Path(self.temp_dir.name).resolve().resolve() / "plugin"
         shutil.copytree(ROOT / ".opencode", self.plugin_root / ".opencode")
         shutil.copytree(ROOT / "skills", self.plugin_root / "skills")
         # The plugin reads its flag from $XDG_CONFIG_HOME/opencode/.i-have-adhd-always.
-        self.config_dir = Path(self.temp_dir.name) / "config"
+        self.config_dir = Path(self.temp_dir.name).resolve() / "config"
         (self.config_dir / "opencode").mkdir(parents=True)
 
     def run_plugin(self, mode=None, config=None):
@@ -73,7 +73,7 @@ class OpenCodePluginTest(unittest.TestCase):
                 result = self.run_plugin(mode)
                 self.assertEqual(0, result.returncode, result.stderr)
                 self.assertIn("ADHD MODE ACTIVE (always-on)", result.stdout)
-                self.assertIn("Working memory is small", result.stdout)
+                self.assertIn("Report failures from evidence", result.stdout)
 
     def test_strips_frontmatter_with_trailing_whitespace(self):
         self.write_skill("---   \nname: fixture\n--- \t\nFixture body.\n")
