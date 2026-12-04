@@ -1,13 +1,13 @@
 {
-  "name": "i-have-adhd",
-  "version": "0.4.1",
-  "description": "Shape output for an ADHD reader: lead with the next action, number steps, suppress tangents, restate state, make wins visible.",
+  "name": "clarity-mode",
+  "version": "0.4.1-work.2",
+  "description": "Lead with the answer, show the evidence, and make the next step clear.",
   "author": {
     "name": "Ayoub G.",
     "url": "https://github.com/ayghri"
   },
-  "homepage": "https://github.com/ayghri/i-have-adhd",
-  "repository": "https://github.com/ayghri/i-have-adhd",
+  "homepage": "https://github.com/brandonhzen/clarity-mode",
+  "repository": "https://github.com/brandonhzen/clarity-mode",
   "license": "MIT",
-  "keywords": ["adhd", "output-style", "productivity", "formatting"]
+  "keywords": ["clarity", "output-style", "productivity", "formatting"]
 }
