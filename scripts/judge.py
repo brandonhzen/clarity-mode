@@ -260,6 +260,14 @@ def main(argv: Optional[list[str]] = None) -> int:
     if not rows:
         raise ValueError(f"{args.responses}: no responses to judge")
 
+    workspace_results = {}
+    for row in rows:
+        if cases.get(row["case_id"], {}).get("fixture"):
+            verified = row.get("workspace_verified")
+            if type(verified) is not bool:
+                raise ValueError("Fixture responses require a recorded workspace_verified boolean.")
+            workspace_results[(row["case_id"], row["trial"], row["condition"])] = verified
+
     groups = group_responses(rows)
     required = set(args.conditions)
     observed = {row["condition"] for row in rows}
@@ -301,7 +309,13 @@ def main(argv: Optional[list[str]] = None) -> int:
             if case_id not in cases:
                 raise ValueError(f"{case_id}: response has no matching case in {args.cases}")
             labels = assign_labels(key, sorted(groups[key]))
-            prompt = build_judge_prompt(cases[case_id], groups[key], labels, rubric)
+            answers = dict(groups[key])
+            for condition, answer in answers.items():
+                evidence = workspace_results.get((*key, condition))
+                if evidence is not None:
+                    status = "passed" if evidence else "failed"
+                    answers[condition] = f"{answer}\n\nIndependent workspace check: {status}."
+            prompt = build_judge_prompt(cases[case_id], answers, labels, rubric)
             try:
                 scored, cost = _judge_group(
                     command, response_format, prompt, key, labels, args.retries
@@ -314,6 +328,9 @@ def main(argv: Optional[list[str]] = None) -> int:
                 continue
             total_cost += float(cost or 0)
             for row in scored:
+                if workspace_results.get((*key, row["condition"])) is False:
+                    row["blocker"] = True
+                    row["notes"] = "Required edit failed independent verification. " + row["notes"]
                 destination.write(json.dumps(row, ensure_ascii=False) + "\n")
             destination.flush()
             print(f"judged {case_id}/trial {trial}")
