@@ -1,7 +1,7 @@
 {
-  "name": "i-have-adhd",
-  "version": "0.4.1",
-  "description": "Shape Claude Code output for an ADHD reader: lead with the next action, number steps, suppress tangents, restate state, make wins visible.",
+  "name": "clarity-mode",
+  "version": "0.4.1-work.2",
+  "description": "Lead with the answer, show the evidence, and make the next step clear.",
   "author": {
     "name": "Ayoub G.",
     "url": "https://github.com/ayghri"
